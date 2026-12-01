@@ -47,7 +47,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Azure.OpenAI.Client" Version="11.0.1098" />
-        <PackageReference Include="Soenneker.Extensions.String" Version="11.0.827" />
+        <PackageReference Include="Soenneker.Azure.OpenAI.Client" Version="11.0.1099" />
+        <PackageReference Include="Soenneker.Extensions.String" Version="11.0.828" />
     </ItemGroup>
 </Project>
