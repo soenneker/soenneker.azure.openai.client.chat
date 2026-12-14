@@ -31,7 +31,8 @@ public sealed class AzureOpenAIChatClient : IAzureOpenAIChatClient
         _logger = logger;
         _configuration = configuration;
         _azureOpenAiClientUtil = azureOpenAiClientUtil;
-        _client = new AsyncSingleton<ChatClient>(CreateClient);
+        _client = new AsyncSingleton<ChatClient>(this,
+            static (state, token) => ((AzureOpenAIChatClient)state).CreateClient(token));
     }
 
     private async ValueTask<ChatClient> CreateClient(CancellationToken ct)
