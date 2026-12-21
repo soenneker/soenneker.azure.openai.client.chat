@@ -17,11 +17,11 @@ namespace Soenneker.Azure.OpenAI.Client.Chat;
 
 public sealed class AzureOpenAIChatClient : IAzureOpenAIChatClient
 {
+    // This private wrapper also serializes option changes with client creation.
     private readonly AsyncSingleton<ChatClient> _client;
     private readonly ILogger<ChatClient> _logger;
     private readonly IConfiguration _configuration;
     private readonly IAzureOpenAIClientUtil _azureOpenAiClientUtil;
-    private readonly object _optionsLock = new();
 
     private string? _deployment;
     private bool _clientCreated;
@@ -41,7 +41,7 @@ public sealed class AzureOpenAIChatClient : IAzureOpenAIChatClient
 
         string? deployment = Volatile.Read(ref _deployment) ?? _configuration["Azure:OpenAI:Chat:Deployment"];
 
-        lock (_optionsLock)
+        lock (_client)
         {
             if (!_deployment.IsNullOrEmpty())
                 deployment = _deployment;
@@ -61,7 +61,7 @@ public sealed class AzureOpenAIChatClient : IAzureOpenAIChatClient
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(deployment);
 
-        lock (_optionsLock)
+        lock (_client)
         {
             if (_clientCreated)
                 throw new InvalidOperationException("The deployment must be set before the Azure OpenAI chat client is created.");
