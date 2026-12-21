@@ -39,7 +39,7 @@ public sealed class AzureOpenAIChatClient : IAzureOpenAIChatClient
     {
         AzureOpenAIClient azureClient = await _azureOpenAiClientUtil.Get(ct).NoSync();
 
-        string? deployment = _configuration.GetValue<string?>("Azure:OpenAI:Chat:Deployment");
+        string? deployment = Volatile.Read(ref _deployment) ?? _configuration["Azure:OpenAI:Chat:Deployment"];
 
         lock (_optionsLock)
         {
